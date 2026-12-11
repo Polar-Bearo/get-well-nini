@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Well Soon, Nini ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Caveat for handwritten letter feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        handwriting: ['Caveat', 'cursive'],
+                    },
+                    colors: {
+                        twilight: {
+                            950: '#0f0a19',
+                            900: '#181128',
+                            800: '#24193c',
+                            700: '#352557',
+                        },
+                        amberwarm: {
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'heartbeat': 'heartbeat 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        heartbeat: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '14%': { transform: 'scale(1.15)' },
+                            '28%': { transform: 'scale(1)' },
+                            '42%': { transform: 'scale(1.12)' },
+                            '70%': { transform: 'scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom ambient animations & particle styles */
+        body {
+            background: radial-gradient(circle at 50% 0%, #2a1b47 0%, #150e24 55%, #0c0814 100%);
+            min-height: 100vh;
+            color: #f8fafc;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Ambient Firefly / Star background */
+        .firefly {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            background: radial-gradient(circle, rgba(253, 224, 71, 0.9) 0%, rgba(251, 191, 36, 0) 70%);
+            animation: fireflyDrift var(--duration) ease-in-out infinite alternate, fireflyGlow var(--glow-duration) ease-in-out infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes fireflyDrift {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(var(--dx), var(--dy)); }
+        }
+
+        @keyframes fireflyGlow {
+            0% { opacity: 0.15; transform: scale(0.8); }
+            100% { opacity: 0.85; transform: scale(1.2); }
+        }
+
+        /* Steam rising animation for Virtual Tea */
+        .steam-particle {
+            position: absolute;
+            bottom: 40%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: riseSteam 3.2s ease-out infinite;
+        }
+
+        @keyframes riseSteam {
+            0% {
+                transform: translateY(0) scale(0.6) translateX(0);
+                opacity: 0;
+            }
+            30% {
+                opacity: 0.7;
+            }
+            70% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-85px) scale(1.8) translateX(var(--sway));
+                opacity: 0;
+            }
+        }
+
+        /* Screen-wide Warm Hug Glow Overlay */
+        #hug-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at center, rgba(251, 191, 36, 0.25) 0%, rgba(244, 63, 94, 0.22) 50%, rgba(251, 146, 60, 0.35) 100%);
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            z-index: 40;
+        }
+
+        #hug-overlay.active {
+            opacity: 1;
+        }
+
+        /* Floating Hearts for Warm Hug */
+        .floating-heart {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 45;
+            animation: floatUpHeart var(--float-dur) ease-out forwards;
+        }
+
+        @keyframes floatUpHeart {
+            0% {
+                transform: translateY(0) scale(0.6) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.95;
+            }
+            85% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-105vh) scale(1.25) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* Envelope 3D Flap Transition */
+        .envelope-flap {
+            transform-origin: top;
+            transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .letter-sheet {
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+        }
+
+        /* Glassmorphic Card Styling */
+        .cozy-card {
+            background: rgba(36, 25, 60, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(251, 191, 36, 0.16);
+            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .cozy-btn {
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .cozy-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Sparkle burst on tracker check */
+        .sparkle-dot {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 60;
+            animation: sparklePop 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes sparklePop {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Cozy Rain Mode: Dim Sleep-Friendly Overlay & Rain Canvas */
+        #rain-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        body.rain-mode-active #rain-canvas {
+            opacity: 1;
+        }
+
+        #sleep-dim-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 35%, rgba(12, 16, 38, 0.42) 0%, rgba(5, 7, 20, 0.72) 100%);
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            z-index: 35;
+        }
+
+        body.rain-mode-active #sleep-dim-overlay {
+            opacity: 1;
+        }
+
+        /* Gentle breathing glow for the Long-Distance Rain Banner */
+        @keyframes rainBreath {
+            0%, 100% {
+                box-shadow: 0 10px 30px -6px rgba(56, 189, 248, 0.22), 0 0 18px rgba(129, 140, 248, 0.18);
+                border-color: rgba(125, 211, 252, 0.35);
+            }
+            50% {
+                box-shadow: 0 12px 36px -4px rgba(56, 189, 248, 0.38), 0 0 28px rgba(167, 139, 250, 0.3);
+                border-color: rgba(186, 230, 253, 0.6);
+            }
+        }
+
+        .rain-banner-glow {
+            animation: rainBreath 4.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-200">
+
+    <!-- Ambient Fireflies Container -->
+    <div id="fireflies-container" aria-hidden="true"></div>
+
+    <!-- Ambient Falling Raindrops Canvas (Cozy Rain Mode) -->
+    <canvas id="rain-canvas" aria-hidden="true"></canvas>
+
+    <!-- Sleep-Friendly Night-Indigo Dim Overlay -->
+    <div id="sleep-dim-overlay" aria-hidden="true"></div>
+
+    <!-- Screen-wide Warm Hug Glow Overlay -->
+    <div id="hug-overlay" aria-hidden="true"></div>
+
+    <!-- Long-Distance Cozy Rain Mode Floating Status Banner (Above Dim Overlay) -->
+    <div id="rain-status-banner" class="hidden fixed bottom-4 left-4 right-4 z-50 max-w-md mx-auto">
+        <div class="rain-banner-glow rounded-3xl bg-slate-950/90 backdrop-blur-xl border border-sky-300/35 px-4 py-3.5 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 text-center sm:text-left">
+                <span class="text-xl shrink-0 animate-pulse">🌧️</span>
+                <p class="text-xs sm:text-sm font-medium text-sky-100 leading-snug">
+                    Cozy Rain Mode On <span class="text-sky-300/70">•</span> Even from miles away, I’m right here while you rest <span class="whitespace-nowrap">🌧️💜</span>
+                </p>
+            </div>
+            <button id="btn-wake-screen" type="button"
+                class="shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-300/40 transition-colors cursor-pointer">
+                ☀️ Wake Up / Brighten
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Mobile-First Container -->
+    <main class="relative z-10 max-w-lg mx-auto px-4 pt-8 pb-24 sm:px-6">
+
+        <!-- 1. Heartfelt Header -->
+        <header class="text-center mb-8">
+            <div class="inline-flex items-center justify-center relative mb-3">
+                <!-- Warm candle aura behind heart -->
+                <div class="absolute inset-0 bg-red-500/25 rounded-full blur-xl animate-pulse-slow scale-150"></div>
+                <div class="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-red-500/20 to-rose-500/20 border border-red-400/30 flex items-center justify-center shadow-lg">
+                    <span class="text-3xl animate-heartbeat select-none" role="img" aria-label="Red Heart">❤️</span>
+                </div>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-amber-200 to-rose-200">
+                Get Well Soon, Pretty
+            </h1>
+            <p class="mt-2.5 text-sm sm:text-base text-purple-200/80 max-w-sm mx-auto leading-relaxed">
+                Take it super slow today. Everything else can wait—your only job right now is resting and feeling cozy.
+            </p>
+
+            <!-- Quick Top Pill Controls for Sleep Rain & Master Sound -->
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+                <button id="btn-rain-pill" type="button"
+                    class="cozy-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-400/30 flex items-center gap-1.5 transition-all">
+                    <span>🌧️</span>
+                    <span id="rain-pill-label">Cozy Rain Mode: Off</span>
+                </button>
+                <button id="btn-master-sound" type="button"
+                    class="cozy-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/15 text-amber-200 border border-white/15 flex items-center gap-1.5 transition-all">
+                    <span id="master-sound-icon">🔊</span>
+                    <span id="master-sound-label">Sound On</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- 2. Interactive Care Package Grid -->
+        <section aria-labelledby="care-package-heading" class="mb-7">
+            <div class="flex items-center justify-between mb-3 px-1">
+                <h2 id="care-package-heading" class="text-sm font-semibold uppercase tracking-wider text-amber-200/90 flex items-center gap-2">
+                    <span>✨</span> Tap Whenever You Need Comfort
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                <!-- Button 1: Virtual Soup & Tea -->
+                <button id="btn-tea" type="button"
+                    class="cozy-btn cozy-card rounded-3xl p-4 sm:p-5 text-left flex flex-col justify-between group hover:border-amber-400/40 focus:outline-none focus:ring-2 focus:ring-amber-400/50">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/25 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">
+                        🍵
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-amber-100 text-base leading-snug">Virtual Soup & Tea</h3>
+                        <p class="text-xs text-purple-200/70 mt-1">Warm honey lemon steam & soothing vibes</p>
+                    </div>
+                </button>
+
+                <!-- Button 2: Warm Hug -->
+                <button id="btn-hug" type="button"
+                    class="cozy-btn cozy-card rounded-3xl p-4 sm:p-5 text-left flex flex-col justify-between group hover:border-rose-400/40 focus:outline-none focus:ring-2 focus:ring-rose-400/50">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-400/25 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">
+                        🫂
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-rose-100 text-base leading-snug">Warm Hug</h3>
+                        <p class="text-xs text-purple-200/70 mt-1">A gentle squeeze & warm glow from afar</p>
+                    </div>
+                </button>
+
+                <!-- Button 3: Cozy Distraction / Tap to Pop -->
+                <button id="btn-distraction" type="button"
+                    class="cozy-btn cozy-card rounded-3xl p-4 sm:p-5 text-left flex flex-col justify-between group hover:border-indigo-400/40 focus:outline-none focus:ring-2 focus:ring-indigo-400/50">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">
+                        🐱
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-indigo-100 text-base leading-snug">Purr & Pop</h3>
+                        <p class="text-xs text-purple-200/70 mt-1">Zero-effort glowing kitty bubble distraction</p>
+                    </div>
+                </button>
+
+                <!-- Button 4: Open When... Envelope -->
+                <button id="btn-envelope" type="button"
+                    class="cozy-btn cozy-card rounded-3xl p-4 sm:p-5 text-left flex flex-col justify-between group hover:border-amber-300/40 focus:outline-none focus:ring-2 focus:ring-amber-300/50">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-300/30 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">
+                        💌
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-amber-100 text-base leading-snug">"Open When..."</h3>
+                        <p class="text-xs text-purple-200/70 mt-1">A little letter tucked away for you</p>
+                    </div>
+                </button>
+
+                <!-- Button 5: Cozy Rain Mode (Full-width featured sleep card) -->
+                <button id="btn-rain-mode" type="button"
+                    class="col-span-2 cozy-btn cozy-card rounded-3xl p-4 sm:p-5 text-left flex items-center justify-between gap-4 group hover:border-sky-400/45 focus:outline-none focus:ring-2 focus:ring-sky-400/50">
+                    <div class="flex items-center gap-3.5">
+                        <div id="rain-card-icon-box" class="w-12 h-12 shrink-0 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            🌧️
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-semibold text-sky-100 text-base leading-snug">Cozy Rain Mode</h3>
+                                <span id="rain-card-badge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-sky-500/20 text-sky-200 border border-sky-400/25">
+                                    Sleep & Rest
+                                </span>
+                            </div>
+                            <p class="text-xs text-purple-200/75 mt-1">
+                                Gentle rain audio & dimmed night screen for sleeping on call or resting
+                            </p>
+                        </div>
+                    </div>
+                    <span id="rain-card-state" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-sky-200 border border-sky-300/20">
+                        Off
+                    </span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Dynamic Interactive Stage (Displays active Care Package experience smoothly) -->
+        <section id="interactive-stage" class="mb-7 hidden">
+            <div class="cozy-card rounded-3xl p-5 sm:p-6 relative overflow-hidden border-amber-300/30 transition-all duration-300">
+                <!-- Close Stage Button -->
+                <button id="close-stage" type="button" aria-label="Close activity"
+                    class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-purple-200/70 hover:text-white transition-colors z-20">
+                    ✕
+                </button>
+
+                <!-- VIEW A: Virtual Soup & Tea -->
+                <div id="view-tea" class="hidden text-center py-2">
+                    <div class="relative w-32 h-32 mx-auto mb-3 flex items-center justify-center">
+                        <!-- Warm Glow -->
+                        <div class="absolute inset-2 bg-amber-400/25 rounded-full blur-xl animate-pulse"></div>
+                        <!-- Steam Container -->
+                        <div id="steam-container" class="absolute inset-0 pointer-events-none"></div>
+                        <!-- Custom SVG Cozy Mug -->
+                        <svg viewBox="0 0 120 120" class="w-28 h-28 relative z-10 drop-shadow-lg">
+                            <!-- Saucer -->
+                            <ellipse cx="56" cy="102" rx="42" ry="8" fill="#4c3575" opacity="0.8"/>
+                            <ellipse cx="56" cy="100" rx="36" ry="5" fill="#6b4c9e"/>
+                            <!-- Mug Handle -->
+                            <path d="M84 54 C104 54, 104 84, 84 84" fill="none" stroke="#fbbf24" stroke-width="7" stroke-linecap="round"/>
+                            <!-- Mug Body -->
+                            <path d="M26 46 L86 46 L82 88 C81 95, 74 99, 56 99 C38 99, 31 95, 30 88 Z" fill="url(#mugGrad)"/>
+                            <!-- Tea Liquid Surface -->
+                            <ellipse cx="56" cy="46" rx="30" ry="6" fill="#d97706"/>
+                            <!-- Lemon Slice Floating -->
+                            <circle cx="52" cy="46" r="8" fill="#fef08a" opacity="0.9"/>
+                            <circle cx="52" cy="46" r="5.5" fill="#facc15" opacity="0.85"/>
+                            <!-- Cute Heart on Mug -->
+                            <path d="M56 76 C56 76 47 70 47 64.5 C47 61.5 49.5 59.5 52 59.5 C53.8 59.5 55.3 60.5 56 62 C56.7 60.5 58.2 59.5 60 59.5 C62.5 59.5 65 61.5 65 64.5 C65 70 56 76 56 76 Z" fill="#fda4af"/>
+                            <defs>
+                                <linearGradient id="mugGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#fde68a"/>
+                                    <stop offset="100%" stop-color="#f59e0b"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span id="tea-badge" class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-amber-400/15 text-amber-200 border border-amber-400/25 mb-2">
+                        Freshly Steeped Honey Lemon Tea
+                    </span>
+                    <p id="tea-note" class="text-sm sm:text-base text-amber-50/95 leading-relaxed max-w-md mx-auto">
+                        "Imagine wrapping both hands around this warm mug. Take tiny sips, let the warmth soothe your throat, and breathe out all the yucky feeling."
+                    </p>
+                    <button id="btn-refill-tea" type="button"
+                        class="mt-4 px-4 py-2 rounded-full text-xs font-medium bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-300/30 transition-colors">
+                        ✨ Brew Another Cup / Cozy Soup
+                    </button>
+                </div>
+
+                <!-- VIEW B: Warm Hug -->
+                <div id="view-hug" class="hidden text-center py-3">
+                    <div class="w-20 h-20 mx-auto mb-3 rounded-full bg-gradient-to-tr from-rose-500/30 to-amber-400/30 border border-rose-300/40 flex items-center justify-center shadow-[0_0_35px_rgba(251,113,133,0.35)] animate-pulse">
+                        <span class="text-4xl">🤗</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-rose-100 mb-1.5">Sending You the Softest Hug</h3>
+                    <p id="hug-note" class="text-sm sm:text-base text-purple-100/90 leading-relaxed max-w-md mx-auto">
+                        Even if I can't be right beside your bed every second, I am thinking about you constantly. Close your eyes for a moment and imagine being wrapped in the warmest, safest hug. You are so loved, Nini.
+                    </p>
+                    <button id="btn-more-hug" type="button"
+                        class="mt-4 px-5 py-2.5 rounded-full text-xs font-semibold bg-gradient-to-r from-rose-500/30 to-amber-500/30 hover:from-rose-500/40 hover:to-amber-500/40 text-rose-100 border border-rose-300/30 transition-all">
+                        💛 Squeeze Tighter (Send More Hearts)
+                    </button>
+                </div>
+
+                <!-- VIEW C: Cozy Distraction / Tap to Pop -->
+                <div id="view-distraction" class="hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pr-8">
+                        <div>
+                            <h3 class="text-base font-semibold text-indigo-100 flex items-center gap-1.5">
+                                <span>🐱</span> Soft Glow Kitty Bubbles
+                            </h3>
+                            <p class="text-xs text-purple-200/70">Tap gently to pop & hear a calming ASMR droplet</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/25">
+                                Popped: <strong id="pop-score" class="text-amber-300">0</strong>
+                            </span>
+                            <button id="btn-sound-toggle" type="button"
+                                class="px-2.5 py-1 rounded-full text-xs font-medium bg-white/10 hover:bg-white/15 text-amber-200 border border-white/15 transition-colors flex items-center gap-1">
+                                <span id="sound-icon">🫧</span>
+                                <span id="sound-label">ASMR On</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Bubble Canvas Container -->
+                    <div id="bubble-canvas-wrapper" class="relative w-full h-64 sm:h-72 rounded-2xl bg-twilight-950/80 border border-indigo-400/20 overflow-hidden touch-none select-none">
+                        <canvas id="bubble-canvas" class="block w-full h-full cursor-pointer"></canvas>
+                        <div id="bubble-whisper" class="pointer-events-none absolute bottom-3 left-0 right-0 text-center text-xs text-amber-200/75 font-medium transition-opacity duration-500">
+                            No timer, no stress—just float and pop ✨🐾
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW D: "Open When..." Envelope -->
+                <div id="view-envelope" class="hidden py-2">
+                    <div id="envelope-wrapper" class="max-w-md mx-auto">
+                        <!-- Closed / Opening Envelope Visual -->
+                        <div id="envelope-box" class="relative bg-gradient-to-b from-sky-100 to-blue-200 text-slate-900 rounded-2xl p-5 sm:p-6 shadow-xl border border-blue-300 transition-all duration-500">
+                            <!-- Decorative Wax Seal Header -->
+                            <div class="flex items-center justify-between border-b border-blue-900/15 pb-3 mb-3">
+                                <span class="text-xs font-semibold uppercase tracking-widest text-blue-900/75">
+                                    Open When You're Feeling Sick
+                                </span>
+                                <span class="w-8 h-8 rounded-full bg-blue-600 text-sky-100 flex items-center justify-center text-sm shadow-inner">
+                                    ♥
+                                </span>
+                            </div>
+
+                            <!-- Handwritten Letter Content -->
+                            <div class="font-handwriting text-xl sm:text-2xl leading-relaxed text-slate-900 space-y-3">
+                                <p>Dearest Nini,</p>
+                                <p>
+                                    I hate that you're feeling under the weather right now. Please promise me you won't stress about anything on your to-do list or replying to messages quickly today.
+                                </p>
+                                <p>
+                                    Put your phone down whenever your eyes get tired, stay tucked under your blanket, and drink plenty of water. Your body is working hard to heal, so be extra gentle with yourself.
+                                </p>
+                                <p>
+                                    I'm counting down until you're back to your bright, smiling self. Rest up, sleepyhead.
+                                </p>
+                                <p class="pt-1 text-right font-bold text-blue-800">
+                                    I love you very much 💙
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Gentle Hydration & Rest Check-in Tracker -->
+        <section aria-labelledby="checkin-heading" class="cozy-card rounded-3xl p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-1.5">
+                <h2 id="checkin-heading" class="text-base font-semibold text-amber-100 flex items-center gap-2">
+                    <span>🌙</span> Gentle Comfort Check-in
+                </h2>
+                <span id="checkin-progress" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-400/20">
+                    0 / 5 cozy steps
+                </span>
+            </div>
+            <p class="text-xs text-purple-200/70 mb-4">
+                Tap each pill as you go—zero pressure, just little acts of care.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="checkin-pills">
+                <button type="button" data-step="water"
+                    class="checkin-pill cozy-btn flex items-center justify-between px-4 py-3.5 rounded-2xl bg-twilight-900/75 border border-purple-400/20 text-left hover:border-amber-300/40">
+                    <span class="flex items-center gap-2.5 text-sm font-medium text-purple-100">
+                        <span class="text-lg">💧</span> Drank water
+                    </span>
+                    <span class="check-circle w-6 h-6 rounded-full border border-purple-300/40 flex items-center justify-center text-xs transition-all">
+                        
+                    </span>
+                </button>
+
+                <button type="button" data-step="food"
+                    class="checkin-pill cozy-btn flex items-center justify-between px-4 py-3.5 rounded-2xl bg-twilight-900/75 border border-purple-400/20 text-left hover:border-amber-300/40">
+                    <span class="flex items-center gap-2.5 text-sm font-medium text-purple-100">
+                        <span class="text-lg">🥣</span> Had a little bite to eat
+                    </span>
+                    <span class="check-circle w-6 h-6 rounded-full border border-purple-300/40 flex items-center justify-center text-xs transition-all">
+                        
+                    </span>
+                </button>
+
+                <button type="button" data-step="medicine"
+                    class="checkin-pill cozy-btn flex items-center justify-between px-4 py-3.5 rounded-2xl bg-twilight-900/75 border border-purple-400/20 text-left hover:border-amber-300/40">
+                    <span class="flex items-center gap-2.5 text-sm font-medium text-purple-100">
+                        <span class="text-lg">💊</span> Took medicine
+                    </span>
+                    <span class="check-circle w-6 h-6 rounded-full border border-purple-300/40 flex items-center justify-center text-xs transition-all">
+                        
+                    </span>
+                </button>
+
+                <button type="button" data-step="blanket"
+                    class="checkin-pill cozy-btn flex items-center justify-between px-4 py-3.5 rounded-2xl bg-twilight-900/75 border border-purple-400/20 text-left hover:border-amber-300/40">
+                    <span class="flex items-center gap-2.5 text-sm font-medium text-purple-100">
+                        <span class="text-lg">🧣</span> Wrapped in a blanket
+                    </span>
+                    <span class="check-circle w-6 h-6 rounded-full border border-purple-300/40 flex items-center justify-center text-xs transition-all">
+                        
+                    </span>
+                </button>
+
+                <button type="button" data-step="eyes"
+                    class="sm:col-span-2 checkin-pill cozy-btn flex items-center justify-between px-4 py-3.5 rounded-2xl bg-twilight-900/75 border border-purple-400/20 text-left hover:border-amber-300/40">
+                    <span class="flex items-center gap-2.5 text-sm font-medium text-purple-100">
+                        <span class="text-lg">😴</span> Resting eyes
+                    </span>
+                    <span class="check-circle w-6 h-6 rounded-full border border-purple-300/40 flex items-center justify-center text-xs transition-all">
+                        
+                    </span>
+                </button>
+            </div>
+
+            <!-- Encouraging completion banner -->
+            <div id="all-checked-banner" class="hidden mt-4 p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/20 via-rose-500/20 to-amber-500/20 border border-amber-300/35 text-center">
+                <p class="text-xs sm:text-sm font-medium text-amber-100">
+                    ✨ Gold star for Nini! You're taking amazing care of yourself. Now go get some sweet rest 💛
+                </p>
+            </div>
+        </section>
+
+        <!-- Gentle Footer -->
+        <footer class="mt-8 text-center text-xs text-purple-300/50">
+            Made with warmth & care just for Nini 🕯️
+        </footer>
+
+    </main>
+
+    <script>
+        /**
+         * Cozy Care Package Web App for Nini
+         * Self-contained interactive logic, Web Audio ASMR & soft rain synthesis,
+         * particle effects, and state persistence.
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // ---------------------------------------------------------
+            // 0. Ambient Fireflies Background
+            // ---------------------------------------------------------
+            const firefliesContainer = document.getElementById('fireflies-container');
+            const fireflyCount = 18;
+            for (let i = 0; i < fireflyCount; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'firefly';
+                const size = Math.random() * 5 + 3;
+                dot.style.width = `${size}px`;
+                dot.style.height = `${size}px`;
+                dot.style.left = `${Math.random() * 100}vw`;
+                dot.style.top = `${Math.random() * 100}vh`;
+                dot.style.setProperty('--dx', `${(Math.random() - 0.5) * 90}px`);
+                dot.style.setProperty('--dy', `${(Math.random() - 0.5) * 90}px`);
+                dot.style.setProperty('--duration', `${Math.random() * 8 + 7}s`);
+                dot.style.setProperty('--glow-duration', `${Math.random() * 3 + 2.5}s`);
+                firefliesContainer.appendChild(dot);
+            }
+
+            // ---------------------------------------------------------
+            // 1. Web Audio Engine (ASMR Bubble Pops & Soft Rain Bed)
+            // ---------------------------------------------------------
+            let audioCtx = null;
+            let isSoundEnabled = true;
+            let isRainModeActive = false;
+
+            // Rain audio nodes
+            let rainMasterGain = null;
+            let rainNoiseSource = null;
+            let rainLfo = null;
+            let rainPlinkTimer = null;
+
+            function ensureAudioContext() {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                return audioCtx;
+            }
+
+            /**
+             * Soft, warm ASMR water-droplet & tactile bubble pop scaled by radius
+             */
+            function playAsmrBubblePop(radius = 24) {
+                if (!isSoundEnabled) return;
+                try {
+                    const ctx = ensureAudioContext();
+                    const now = ctx.currentTime;
+
+                    // Scale pitch gently: bigger bubbles sound slightly deeper & rounder
+                    const sizeNorm = Math.max(0, Math.min(1, (radius - 16) / 22));
+                    const startFreq = 320 - sizeNorm * 80; // ~240Hz to 320Hz
+                    const endFreq = startFreq + 115;
+
+                    // Warm lowpass filter to prevent any harshness
+                    const warmFilter = ctx.createBiquadFilter();
+                    warmFilter.type = 'lowpass';
+                    warmFilter.frequency.setValueAtTime(1150, now);
+                    warmFilter.Q.setValueAtTime(1.2, now);
+                    warmFilter.connect(ctx.destination);
+
+                    // 1) Droplet harmonic body (sine + soft triangle blend)
+                    const osc = ctx.createOscillator();
+                    const oscGain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(startFreq, now);
+                    osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.085);
+
+                    oscGain.gain.setValueAtTime(0.0001, now);
+                    oscGain.gain.linearRampToValueAtTime(0.095, now + 0.012);
+                    oscGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+
+                    osc.connect(oscGain);
+                    oscGain.connect(warmFilter);
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+
+                    // 2) Micro-tactile warm air puff (~16ms)
+                    const bufferSize = Math.floor(ctx.sampleRate * 0.018);
+                    const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                    const data = noiseBuffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+                    }
+
+                    const noise = ctx.createBufferSource();
+                    noise.buffer = noiseBuffer;
+
+                    const bpFilter = ctx.createBiquadFilter();
+                    bpFilter.type = 'bandpass';
+                    bpFilter.frequency.setValueAtTime(680, now);
+                    bpFilter.Q.setValueAtTime(1.4, now);
+
+                    const puffGain = ctx.createGain();
+                    puffGain.gain.setValueAtTime(0.035, now);
+                    puffGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.018);
+
+                    noise.connect(bpFilter);
+                    bpFilter.connect(puffGain);
+                    puffGain.connect(warmFilter);
+                    noise.start(now);
+                } catch (err) {
+                    // Gracefully ignore audio errors if blocked
+                }
+            }
+
+            /**
+             * Ear-friendly, whisper-soft brown-noise rain soundscape for tired/sick ears
+             */
+            function startRainAudio() {
+                if (!isSoundEnabled || rainNoiseSource) return;
+                try {
+                    const ctx = ensureAudioContext();
+                    const now = ctx.currentTime;
+
+                    // Create a 4-second stereo double-smoothed brown noise buffer
+                    const sampleRate = ctx.sampleRate;
+                    const length = sampleRate * 4;
+                    const buffer = ctx.createBuffer(2, length, sampleRate);
+
+                    for (let channel = 0; channel < 2; channel++) {
+                        const output = buffer.getChannelData(channel);
+                        let lastOut = 0.0;
+                        let smoothOut = 0.0;
+                        for (let i = 0; i < length; i++) {
+                            const white = Math.random() * 2 - 1;
+                            lastOut = (lastOut + 0.02 * white) / 1.02;
+                            smoothOut = (smoothOut + 0.08 * lastOut) / 1.08;
+                            output[i] = smoothOut * 2.4;
+                        }
+                        // Crossfade start/end for seamless looping
+                        const fadeSamples = Math.floor(sampleRate * 0.15);
+                        for (let i = 0; i < fadeSamples; i++) {
+                            const ratio = i / fadeSamples;
+                            output[i] = output[i] * ratio + output[length - fadeSamples + i] * (1 - ratio);
+                        }
+                    }
+
+                    rainNoiseSource = ctx.createBufferSource();
+                    rainNoiseSource.buffer = buffer;
+                    rainNoiseSource.loop = true;
+
+                    // Cascading warm lowpass filters to eliminate hiss (440Hz -> 650Hz)
+                    const lp1 = ctx.createBiquadFilter();
+                    lp1.type = 'lowpass';
+                    lp1.frequency.setValueAtTime(440, now);
+                    lp1.Q.setValueAtTime(0.5, now);
+
+                    const lp2 = ctx.createBiquadFilter();
+                    lp2.type = 'lowpass';
+                    lp2.frequency.setValueAtTime(650, now);
+                    lp2.Q.setValueAtTime(0.5, now);
+
+                    // Subtle low-mid warmth around 280Hz (muffled rain against window)
+                    const bodyPeak = ctx.createBiquadFilter();
+                    bodyPeak.type = 'peaking';
+                    bodyPeak.frequency.setValueAtTime(280, now);
+                    bodyPeak.gain.setValueAtTime(2.5, now);
+                    bodyPeak.Q.setValueAtTime(0.8, now);
+
+                    rainMasterGain = ctx.createGain();
+                    rainMasterGain.gain.setValueAtTime(0.0001, now);
+                    // Gentle 2-second fade-in to whisper-soft 0.08 gain
+                    rainMasterGain.gain.linearRampToValueAtTime(0.08, now + 2.0);
+
+                    // Ultra-slow gentle breeze swell LFO
+                    rainLfo = ctx.createOscillator();
+                    const lfoGain = ctx.createGain();
+                    rainLfo.type = 'sine';
+                    rainLfo.frequency.setValueAtTime(0.09, now);
+                    lfoGain.gain.setValueAtTime(0.015, now);
+                    rainLfo.connect(lfoGain);
+                    lfoGain.connect(rainMasterGain.gain);
+
+                    rainNoiseSource.connect(lp1);
+                    lp1.connect(lp2);
+                    lp2.connect(bodyPeak);
+                    bodyPeak.connect(rainMasterGain);
+                    rainMasterGain.connect(ctx.destination);
+
+                    rainNoiseSource.start(now);
+                    rainLfo.start(now);
+
+                    // Rare, ultra-quiet distant raindrop plinks
+                    scheduleDistantRaindrop();
+                } catch (err) {
+                    // Gracefully ignore if browser blocks autoplay
+                }
+            }
+
+            function scheduleDistantRaindrop() {
+                if (!isRainModeActive || !isSoundEnabled) return;
+                const delay = 2600 + Math.random() * 3000;
+                rainPlinkTimer = setTimeout(() => {
+                    if (!isRainModeActive || !isSoundEnabled || !audioCtx) return;
+                    try {
+                        const now = audioCtx.currentTime;
+                        const osc = audioCtx.createOscillator();
+                        const filter = audioCtx.createBiquadFilter();
+                        const gain = audioCtx.createGain();
+
+                        const baseFreq = 360 + Math.random() * 180;
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(baseFreq, now);
+                        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.25, now + 0.09);
+
+                        filter.type = 'lowpass';
+                        filter.frequency.setValueAtTime(600, now);
+
+                        gain.gain.setValueAtTime(0.0001, now);
+                        gain.gain.linearRampToValueAtTime(0.009, now + 0.015);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+
+                        osc.connect(filter);
+                        filter.connect(gain);
+                        gain.connect(audioCtx.destination);
+
+                        osc.start(now);
+                        osc.stop(now + 0.16);
+                    } catch (e) {}
+                    scheduleDistantRaindrop();
+                }, delay);
+            }
+
+            function stopRainAudio() {
+                if (rainPlinkTimer) {
+                    clearTimeout(rainPlinkTimer);
+                    rainPlinkTimer = null;
+                }
+                if (rainMasterGain && audioCtx) {
+                    try {
+                        const now = audioCtx.currentTime;
+                        rainMasterGain.gain.cancelScheduledValues(now);
+                        rainMasterGain.gain.setValueAtTime(rainMasterGain.gain.value, now);
+                        rainMasterGain.gain.linearRampToValueAtTime(0.0001, now + 0.6);
+                    } catch (e) {}
+                }
+                const srcToStop = rainNoiseSource;
+                const lfoToStop = rainLfo;
+                rainNoiseSource = null;
+                rainLfo = null;
+                rainMasterGain = null;
+
+                setTimeout(() => {
+                    try {
+                        if (srcToStop) srcToStop.stop();
+                        if (lfoToStop) lfoToStop.stop();
+                    } catch (e) {}
+                }, 650);
+            }
+
+            // ---------------------------------------------------------
+            // 2. Cozy Rain Mode (Visual Canvas + Dim Screen + Audio Sync)
+            // ---------------------------------------------------------
+            const rainCanvas = document.getElementById('rain-canvas');
+            const rainCtx = rainCanvas.getContext('2d');
+            const rainStatusBanner = document.getElementById('rain-status-banner');
+            const btnRainPill = document.getElementById('btn-rain-pill');
+            const rainPillLabel = document.getElementById('rain-pill-label');
+            const btnRainModeCard = document.getElementById('btn-rain-mode');
+            const rainCardState = document.getElementById('rain-card-state');
+            const btnWakeScreen = document.getElementById('btn-wake-screen');
+
+            let raindrops = [];
+            let rainAnimId = null;
+
+            function resizeRainCanvas() {
+                rainCanvas.width = window.innerWidth;
+                rainCanvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeRainCanvas);
+            resizeRainCanvas();
+
+            function initRaindrops() {
+                const count = Math.min(75, Math.floor(window.innerWidth / 10));
+                raindrops = Array.from({ length: count }, () => ({
+                    x: Math.random() * rainCanvas.width,
+                    y: Math.random() * rainCanvas.height,
+                    len: Math.random() * 14 + 8,
+                    speed: Math.random() * 2.8 + 2.2,
+                    opacity: Math.random() * 0.25 + 0.1
+                }));
+            }
+
+            function renderRainLoop() {
+                if (!isRainModeActive) {
+                    rainCtx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
+                    rainAnimId = null;
+                    return;
+                }
+                rainCtx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
+                rainCtx.lineCap = 'round';
+
+                for (const drop of raindrops) {
+                    rainCtx.strokeStyle = `rgba(186, 230, 253, ${drop.opacity})`;
+                    rainCtx.lineWidth = 1.1;
+                    rainCtx.beginPath();
+                    rainCtx.moveTo(drop.x, drop.y);
+                    rainCtx.lineTo(drop.x - 1.5, drop.y + drop.len);
+                    rainCtx.stroke();
+
+                    drop.x -= 0.45;
+                    drop.y += drop.speed;
+
+                    if (drop.y > rainCanvas.height) {
+                        drop.y = -drop.len;
+                        drop.x = Math.random() * (rainCanvas.width + 40);
+                    }
+                    if (drop.x < -20) {
+                        drop.x = rainCanvas.width + 10;
+                    }
+                }
+                rainAnimId = requestAnimationFrame(renderRainLoop);
+            }
+
+            function setRainMode(active) {
+                isRainModeActive = active;
+                if (active) {
+                    document.body.classList.add('rain-mode-active');
+                    rainStatusBanner.classList.remove('hidden');
+                    rainPillLabel.textContent = 'Cozy Rain Mode: On';
+                    btnRainPill.classList.add('bg-sky-500/30', 'border-sky-300/60', 'text-sky-100');
+                    rainCardState.textContent = 'On 🌧️';
+                    rainCardState.classList.add('bg-sky-500/25', 'text-sky-100', 'border-sky-300/50');
+                    initRaindrops();
+                    if (!rainAnimId) renderRainLoop();
+                    if (isSoundEnabled) startRainAudio();
+                } else {
+                    document.body.classList.remove('rain-mode-active');
+                    rainStatusBanner.classList.add('hidden');
+                    rainPillLabel.textContent = 'Cozy Rain Mode: Off';
+                    btnRainPill.classList.remove('bg-sky-500/30', 'border-sky-300/60', 'text-sky-100');
+                    rainCardState.textContent = 'Off';
+                    rainCardState.classList.remove('bg-sky-500/25', 'text-sky-100', 'border-sky-300/50');
+                    stopRainAudio();
+                }
+            }
+
+            btnRainPill.addEventListener('click', () => setRainMode(!isRainModeActive));
+            btnRainModeCard.addEventListener('click', () => setRainMode(!isRainModeActive));
+            btnWakeScreen.addEventListener('click', () => setRainMode(false));
+
+            // Sync master sound button & bubble game sound button
+            const btnMasterSound = document.getElementById('btn-master-sound');
+            const masterSoundIcon = document.getElementById('master-sound-icon');
+            const masterSoundLabel = document.getElementById('master-sound-label');
+            const soundToggleBtn = document.getElementById('btn-sound-toggle');
+            const soundIcon = document.getElementById('sound-icon');
+            const soundLabel = document.getElementById('sound-label');
+
+            function updateSoundUI() {
+                masterSoundIcon.textContent = isSoundEnabled ? '🔊' : '🔇';
+                masterSoundLabel.textContent = isSoundEnabled ? 'Sound On' : 'Muted';
+                soundIcon.textContent = isSoundEnabled ? '🫧' : '🔇';
+                soundLabel.textContent = isSoundEnabled ? 'ASMR On' : 'Muted';
+
+                if (isSoundEnabled) {
+                    if (isRainModeActive) startRainAudio();
+                } else {
+                    stopRainAudio();
+                }
+            }
+
+            btnMasterSound.addEventListener('click', () => {
+                isSoundEnabled = !isSoundEnabled;
+                updateSoundUI();
+            });
+
+            soundToggleBtn.addEventListener('click', () => {
+                isSoundEnabled = !isSoundEnabled;
+                updateSoundUI();
+            });
+
+            // ---------------------------------------------------------
+            // 3. Interactive Care Package Stage & Activities
+            // ---------------------------------------------------------
+            const stage = document.getElementById('interactive-stage');
+            const closeStageBtn = document.getElementById('close-stage');
+            const views = {
+                tea: document.getElementById('view-tea'),
+                hug: document.getElementById('view-hug'),
+                distraction: document.getElementById('view-distraction'),
+                envelope: document.getElementById('view-envelope')
+            };
+
+            let activeView = null;
+
+            function openStageView(viewName) {
+                activeView = viewName;
+                stage.classList.remove('hidden');
+
+                Object.entries(views).forEach(([key, el]) => {
+                    if (key === viewName) {
+                        el.classList.remove('hidden');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                });
+
+                if (viewName === 'tea') {
+                    spawnSteamParticles();
+                } else if (viewName === 'hug') {
+                    triggerWarmHug();
+                } else if (viewName === 'distraction') {
+                    initBubbleGame();
+                }
+
+                stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            closeStageBtn.addEventListener('click', () => {
+                stage.classList.add('hidden');
+                activeView = null;
+            });
+
+            // --- Activity A: Virtual Soup & Tea ---
+            const steamContainer = document.getElementById('steam-container');
+            const teaBadge = document.getElementById('tea-badge');
+            const teaNote = document.getElementById('tea-note');
+
+            const teaComforts = [
+                {
+                    badge: 'Freshly Steeped Honey Lemon Tea',
+                    note: '"Imagine wrapping both hands around this warm mug. Take tiny sips, let the warmth soothe your throat, and breathe out all the yucky feeling."'
+                },
+                {
+                    badge: 'Warm Golden Chicken & Ginger Broth',
+                    note: '"A steaming bowl of cozy comfort made with extra care. Let the warm steam clear your head while you stay tucked under your blanket."'
+                },
+                {
+                    badge: 'Chamomile & Vanilla Sleepy Infusion',
+                    note: '"Soft floral warmth to help your shoulders drop and your eyes get heavy. Zero rush—just sip slowly and drift off whenever you’re ready."'
+                }
+            ];
+            let teaIndex = 0;
+
+            function spawnSteamParticles() {
+                steamContainer.innerHTML = '';
+                for (let i = 0; i < 6; i++) {
+                    const puff = document.createElement('div');
+                    puff.className = 'steam-particle';
+                    const size = 14 + Math.random() * 12;
+                    puff.style.width = `${size}px`;
+                    puff.style.height = `${size}px`;
+                    puff.style.left = `${34 + Math.random() * 32}%`;
+                    puff.style.animationDelay = `${i * 0.55}s`;
+                    puff.style.setProperty('--sway', `${(Math.random() - 0.5) * 26}px`);
+                    steamContainer.appendChild(puff);
+                }
+            }
+
+            document.getElementById('btn-tea').addEventListener('click', () => openStageView('tea'));
+            document.getElementById('btn-refill-tea').addEventListener('click', () => {
+                teaIndex = (teaIndex + 1) % teaComforts.length;
+                teaBadge.textContent = teaComforts[teaIndex].badge;
+                teaNote.textContent = teaComforts[teaIndex].note;
+                spawnSteamParticles();
+            });
+
+            // --- Activity B: Warm Hug ---
+            const hugOverlay = document.getElementById('hug-overlay');
+            let hugTimeout = null;
+
+            function triggerWarmHug() {
+                hugOverlay.classList.add('active');
+                if (hugTimeout) clearTimeout(hugTimeout);
+                hugTimeout = setTimeout(() => {
+                    hugOverlay.classList.remove('active');
+                }, 2600);
+
+                const heartEmojis = ['💛', '🫂', '🧡', '✨', '💖'];
+                for (let i = 0; i < 14; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart text-2xl select-none';
+                    heart.textContent = heartEmojis[i % heartEmojis.length];
+                    heart.style.left = `${8 + Math.random() * 84}vw`;
+                    heart.style.animationDelay = `${Math.random() * 0.65}s`;
+                    heart.style.setProperty('--float-dur', `${2.6 + Math.random() * 1.4}s`);
+                    heart.style.setProperty('--rot', `${(Math.random() - 0.5) * 45}deg`);
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 4200);
+                }
+            }
+
+            document.getElementById('btn-hug').addEventListener('click', () => openStageView('hug'));
+            document.getElementById('btn-more-hug').addEventListener('click', triggerWarmHug);
+
+            // --- Activity C: Tap to Pop (ASMR Glow Kitty Bubbles) ---
+            const bubbleCanvas = document.getElementById('bubble-canvas');
+            const bubbleCtx = bubbleCanvas.getContext('2d');
+            const popScoreEl = document.getElementById('pop-score');
+            const bubbleWhisperEl = document.getElementById('bubble-whisper');
+
+            const whispers = [
+                "No timer, no stress—just float and pop ✨🐾",
+                "Purr-fect job resting today, Nini 💛🐱",
+                "Sending sleepy kitty purrs your way 🌙🐾",
+                "Curl up like a cozy cat under your blanket 🫧",
+                "Take all the catnaps you need today 🕯️🐱"
+            ];
+
+            let bubbles = [];
+            let popParticles = [];
+            let popScore = 0;
+            let bubbleAnimId = null;
+
+            const bubbleColors = [
+                { fill: 'rgba(251, 191, 36, 0.22)', stroke: 'rgba(253, 230, 138, 0.72)', earInner: 'rgba(251, 113, 133, 0.45)' },
+                { fill: 'rgba(167, 139, 250, 0.24)', stroke: 'rgba(221, 214, 254, 0.72)', earInner: 'rgba(244, 114, 182, 0.42)' },
+                { fill: 'rgba(251, 113, 133, 0.22)', stroke: 'rgba(254, 205, 211, 0.72)', earInner: 'rgba(253, 224, 71, 0.42)' },
+                { fill: 'rgba(56, 189, 248, 0.22)', stroke: 'rgba(186, 230, 253, 0.72)', earInner: 'rgba(251, 146, 60, 0.42)' }
+            ];
+
+            function resizeBubbleCanvas() {
+                const wrapper = document.getElementById('bubble-canvas-wrapper');
+                if (!wrapper) return;
+                const rect = wrapper.getBoundingClientRect();
+                if (rect.width > 0 && rect.height > 0) {
+                    bubbleCanvas.width = rect.width;
+                    bubbleCanvas.height = rect.height;
+                }
+            }
+
+            function createBubble(spawnAtBottom = false) {
+                const w = bubbleCanvas.width || 320;
+                const h = bubbleCanvas.height || 260;
+                const r = Math.random() * 14 + 21;
+                const palette = bubbleColors[Math.floor(Math.random() * bubbleColors.length)];
+                return {
+                    x: r + Math.random() * Math.max(10, w - r * 2),
+                    y: spawnAtBottom ? h + r + Math.random() * 30 : Math.random() * h,
+                    r,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: -(Math.random() * 0.55 + 0.35),
+                    wobblePhase: Math.random() * Math.PI * 2,
+                    palette
+                };
+            }
+
+            function initBubbleGame() {
+                resizeBubbleCanvas();
+                if (bubbles.length === 0) {
+                    for (let i = 0; i < 12; i++) {
+                        bubbles.push(createBubble(false));
+                    }
+                }
+                if (!bubbleAnimId) {
+                    renderBubbles();
+                }
+            }
+
+            function drawCatBubble(ctx, b) {
+                const { x, y, r, palette } = b;
+                ctx.save();
+
+                // Left & Right Pointy Cat Ears
+                const drawEar = (dir) => {
+                    const baseAngle1 = -Math.PI / 2 + dir * 0.36;
+                    const baseAngle2 = -Math.PI / 2 + dir * 0.88;
+                    const tipAngle = -Math.PI / 2 + dir * 0.62;
+                    const tipDist = r * 1.38;
+
+                    const x1 = x + Math.cos(baseAngle1) * (r * 0.92);
+                    const y1 = y + Math.sin(baseAngle1) * (r * 0.92);
+                    const x2 = x + Math.cos(baseAngle2) * (r * 0.92);
+                    const y2 = y + Math.sin(baseAngle2) * (r * 0.92);
+                    const tx = x + Math.cos(tipAngle) * tipDist;
+                    const ty = y + Math.sin(tipAngle) * tipDist;
+
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1);
+                    ctx.quadraticCurveTo(tx, ty, x2, y2);
+                    ctx.closePath();
+                    ctx.fillStyle = palette.fill;
+                    ctx.fill();
+                    ctx.lineWidth = 1.4;
+                    ctx.strokeStyle = palette.stroke;
+                    ctx.stroke();
+
+                    // Inner pink ear triangle
+                    const ix1 = x + Math.cos(baseAngle1 + dir * 0.08) * (r * 0.94);
+                    const iy1 = y + Math.sin(baseAngle1 + dir * 0.08) * (r * 0.94);
+                    const ix2 = x + Math.cos(baseAngle2 - dir * 0.08) * (r * 0.94);
+                    const iy2 = y + Math.sin(baseAngle2 - dir * 0.08) * (r * 0.94);
+                    const itx = x + Math.cos(tipAngle) * (r * 1.22);
+                    const ity = y + Math.sin(tipAngle) * (r * 1.22);
+
+                    ctx.beginPath();
+                    ctx.moveTo(ix1, iy1);
+                    ctx.lineTo(itx, ity);
+                    ctx.lineTo(ix2, iy2);
+                    ctx.closePath();
+                    ctx.fillStyle = palette.earInner;
+                    ctx.fill();
+                };
+
+                drawEar(-1);
+                drawEar(1);
+
+                // Main Bubble Head Circle
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fillStyle = palette.fill;
+                ctx.fill();
+                ctx.lineWidth = 1.5;
+                ctx.strokeStyle = palette.stroke;
+                ctx.stroke();
+
+                // Cute Sleepy/Happy Curved Cat Eyes (^ ^)
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+                ctx.lineWidth = 1.5;
+                ctx.lineCap = 'round';
+                const eyeOffsetX = r * 0.34;
+                const eyeY = y - r * 0.06;
+                const eyeR = r * 0.14;
+
+                [-1, 1].forEach((side) => {
+                    ctx.beginPath();
+                    ctx.arc(x + side * eyeOffsetX, eyeY, eyeR, Math.PI * 1.15, Math.PI * 1.85);
+                    ctx.stroke();
+                });
+
+                // Tiny Pink Kitty Nose & 'w' Mouth
+                const noseY = y + r * 0.14;
+                ctx.fillStyle = 'rgba(253, 164, 175, 0.85)';
+                ctx.beginPath();
+                ctx.moveTo(x - r * 0.09, noseY - r * 0.04);
+                ctx.lineTo(x + r * 0.09, noseY - r * 0.04);
+                ctx.lineTo(x, noseY + r * 0.06);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.arc(x - r * 0.09, noseY + r * 0.1, r * 0.09, 0.1 * Math.PI, 0.9 * Math.PI);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(x + r * 0.09, noseY + r * 0.1, r * 0.09, 0.1 * Math.PI, 0.9 * Math.PI);
+                ctx.stroke();
+
+                // Whiskers (2 per cheek)
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+                ctx.lineWidth = 1.1;
+                [-1, 1].forEach((side) => {
+                    ctx.beginPath();
+                    ctx.moveTo(x + side * (r * 0.52), y + r * 0.08);
+                    ctx.lineTo(x + side * (r * 1.08), y + r * 0.02);
+                    ctx.moveTo(x + side * (r * 0.52), y + r * 0.2);
+                    ctx.lineTo(x + side * (r * 1.05), y + r * 0.24);
+                    ctx.stroke();
+                });
+
+                // Specular Bubble Shine Highlight
+                ctx.beginPath();
+                ctx.arc(x - r * 0.42, y - r * 0.42, r * 0.14, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            function renderBubbles() {
+                if (activeView !== 'distraction') {
+                    bubbleAnimId = null;
+                    return;
+                }
+
+                const w = bubbleCanvas.width;
+                const h = bubbleCanvas.height;
+                bubbleCtx.clearRect(0, 0, w, h);
+
+                // Update & draw cat bubbles
+                for (let i = 0; i < bubbles.length; i++) {
+                    const b = bubbles[i];
+                    b.wobblePhase += 0.03;
+                    b.x += b.vx + Math.sin(b.wobblePhase) * 0.25;
+                    b.y += b.vy;
+
+                    if (b.x - b.r < 0) { b.x = b.r; b.vx *= -1; }
+                    if (b.x + b.r > w) { b.x = w - b.r; b.vx *= -1; }
+
+                    if (b.y + b.r * 1.4 < -10) {
+                        bubbles[i] = createBubble(true);
+                        continue;
+                    }
+
+                    drawCatBubble(bubbleCtx, b);
+                }
+
+                // Update & draw pop sparkle rings / tiny paw bursts
+                for (let i = popParticles.length - 1; i >= 0; i--) {
+                    const p = popParticles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.alpha -= 0.032;
+                    if (p.alpha <= 0) {
+                        popParticles.splice(i, 1);
+                        continue;
+                    }
+                    if (p.isPaw) {
+                        bubbleCtx.font = '13px sans-serif';
+                        bubbleCtx.globalAlpha = Math.max(0, p.alpha);
+                        bubbleCtx.fillText('🐾', p.x - 6, p.y + 4);
+                        bubbleCtx.globalAlpha = 1;
+                    } else {
+                        bubbleCtx.beginPath();
+                        bubbleCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                        bubbleCtx.fillStyle = `rgba(253, 230, 138, ${p.alpha})`;
+                        bubbleCtx.fill();
+                    }
+                }
+
+                bubbleAnimId = requestAnimationFrame(renderBubbles);
+            }
+
+            function handleBubbleTap(clientX, clientY) {
+                const rect = bubbleCanvas.getBoundingClientRect();
+                const tapX = clientX - rect.left;
+                const tapY = clientY - rect.top;
+
+                for (let i = bubbles.length - 1; i >= 0; i--) {
+                    const b = bubbles[i];
+                    const dist = Math.hypot(tapX - b.x, tapY - b.y);
+                    // Generous touch hit-target padding (+12px)
+                    if (dist <= b.r + 12) {
+                        playAsmrBubblePop(b.r);
+
+                        // Spawn tiny golden sparkles & floating paw prints
+                        for (let s = 0; s < 8; s++) {
+                            const angle = (Math.PI * 2 * s) / 8;
+                            const speed = 1.2 + Math.random() * 1.6;
+                            popParticles.push({
+                                x: b.x,
+                                y: b.y,
+                                vx: Math.cos(angle) * speed,
+                                vy: Math.sin(angle) * speed,
+                                size: 2.5,
+                                alpha: 0.95,
+                                isPaw: s % 3 === 0
+                            });
+                        }
+
+                        bubbles[i] = createBubble(true);
+                        popScore += 1;
+                        popScoreEl.textContent = popScore;
+
+                        if (popScore % 5 === 0) {
+                            const nextWhisper = whispers[(popScore / 5) % whispers.length];
+                            bubbleWhisperEl.textContent = nextWhisper;
+                        }
+                        break;
+                    }
+                }
+            }
+
+            bubbleCanvas.addEventListener('pointerdown', (e) => {
+                handleBubbleTap(e.clientX, e.clientY);
+            });
+
+            window.addEventListener('resize', () => {
+                if (activeView === 'distraction') resizeBubbleCanvas();
+            });
+
+            document.getElementById('btn-distraction').addEventListener('click', () => openStageView('distraction'));
+
+            // --- Activity D: "Open When..." Envelope ---
+            document.getElementById('btn-envelope').addEventListener('click', () => openStageView('envelope'));
+
+            // ---------------------------------------------------------
+            // 4. Gentle Hydration & Rest Check-in Tracker
+            // ---------------------------------------------------------
+            const STORAGE_KEY = 'nini_cozy_checkin_v1';
+            const pills = document.querySelectorAll('.checkin-pill');
+            const progressLabel = document.getElementById('checkin-progress');
+            const allCheckedBanner = document.getElementById('all-checked-banner');
+
+            let checkedSteps = {};
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) checkedSteps = JSON.parse(saved);
+            } catch (e) {
+                checkedSteps = {};
+            }
+
+            function spawnSparklesAt(x, y) {
+                const colors = ['#fcd34d', '#fda4af', '#bae6fd', '#fde68a'];
+                for (let i = 0; i < 10; i++) {
+                    const dot = document.createElement('div');
+                    dot.className = 'sparkle-dot';
+                    const angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.3;
+                    const dist = 24 + Math.random() * 28;
+                    dot.style.left = `${x}px`;
+                    dot.style.top = `${y}px`;
+                    dot.style.backgroundColor = colors[i % colors.length];
+                    dot.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                    dot.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+                    document.body.appendChild(dot);
+                    setTimeout(() => dot.remove(), 800);
+                }
+            }
+
+            function renderCheckinState() {
+                let count = 0;
+                pills.forEach((pill) => {
+                    const step = pill.getAttribute('data-step');
+                    const circle = pill.querySelector('.check-circle');
+                    const isChecked = Boolean(checkedSteps[step]);
+
+                    if (isChecked) {
+                        count += 1;
+                        pill.classList.add('border-amber-300/60', 'bg-amber-400/15');
+                        pill.classList.remove('border-purple-400/20', 'bg-twilight-900/75');
+                        circle.classList.add('bg-amber-400', 'border-amber-300', 'text-twilight-950', 'font-bold');
+                        circle.classList.remove('border-purple-300/40');
+                        circle.textContent = '✓';
+                    } else {
+                        pill.classList.remove('border-amber-300/60', 'bg-amber-400/15');
+                        pill.classList.add('border-purple-400/20', 'bg-twilight-900/75');
+                        circle.classList.remove('bg-amber-400', 'border-amber-300', 'text-twilight-950', 'font-bold');
+                        circle.classList.add('border-purple-300/40');
+                        circle.textContent = '';
+                    }
+                });
+
+                const totalSteps = pills.length;
+                progressLabel.textContent = `${count} / ${totalSteps} cozy steps`;
+                if (count === totalSteps) {
+                    allCheckedBanner.classList.remove('hidden');
+                } else {
+                    allCheckedBanner.classList.add('hidden');
+                }
+            }
+
+            pills.forEach((pill) => {
+                pill.addEventListener('click', (e) => {
+                    const step = pill.getAttribute('data-step');
+                    const nextState = !checkedSteps[step];
+                    checkedSteps[step] = nextState;
+                    try {
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedSteps));
+                    } catch (err) {}
+
+                    if (nextState) {
+                        const rect = pill.getBoundingClientRect();
+                        const cx = e.clientX || rect.left + rect.width / 2;
+                        const cy = e.clientY || rect.top + rect.height / 2;
+                        spawnSparklesAt(cx, cy);
+                    }
+                    renderCheckinState();
+                });
+            });
+
+            renderCheckinState();
+        });
+    </script>
+</body>
+</html>
